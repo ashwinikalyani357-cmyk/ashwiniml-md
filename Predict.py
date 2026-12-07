@@ -42,4 +42,4 @@ def make_prediction(model,input_data):
     print("\nPrediction Probabilities:")
     print("Malignanat:",output ["probabilities"]["malignant"])
     print("Benign:",output["probabilities"]["benign"])
-    pri
+    
