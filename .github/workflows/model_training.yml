@@ -2,16 +2,16 @@
 name: Automated Model Training
 
 on:       
-push:
- branches: ["main"]
-pull_request:
- branches: ["main"]
+ push:
+  branches: ["main"]
+ pull_request:
+  branches: ["main"]
 
 jobs:
  train-model:
-   runs-on: ubuntu-latest
+  runs-on: ubuntu-latest
    
- steps:
+  steps:
   - name: Checkout Repositiry code
     uses: actions/checkout@v4
     
@@ -37,14 +37,14 @@ jobs:
      python-m pip install--upgrade pip
      python-m pip install pandas numpy scikit-learn joblib pytest
         
- - name: Execute Model Training
-   run: pytest-v test_model.py
+  - name: Execute Model Training
+    run: pytest-v test_model.py
    
- - name: Execute Model Inference
-   run: python predict.py
+  - name: Execute Model Inference
+    run: python predict.py
    
-- name: Upload Trained Model
-  uses: actions/upload-artifact2V4
-  with:
-  name: trained-ml-model
-  path: best_model.joblib
+  - name: Upload Trained Model
+    uses: actions/upload-artifact@V4
+    with:
+     name: trained-ml-model
+     path: best_model.joblib
