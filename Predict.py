@@ -14,8 +14,8 @@ def make_prediction(model,input_data):
   return {
     "prediiction":result,
     "probabilities": {
-       "malignant": probabilities[0][0]
-        "benign": probabilities[0][1]
+       "malignant": probabilities[0][0],
+       "benign": probabilities[0][1]
     }
   }
    #STEP 3: Run a sample prediction when executed directly
